@@ -1,0 +1,14 @@
+﻿services:
+  ollama:
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+  models:
+    command: ["ollama pull moondream && ollama pull qwen2.5:1.5b"]
+  index-demo:
+    volumes: &profil8
+      - ./profil8/models.py:/app/maintidoc/models.py:ro
+      - ./profil8/agent.py:/app/maintidoc/agent.py:ro
+      - ./profil8/ingest.py:/app/maintidoc/ingest.py:ro
+  app:
+    volumes: *profil8
